@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+- 依存: alice-crypto を `std` でなく `std-base` で引く 使うのは `dp` だけで、`std` が引いていた x25519 / HPKE / argon2 の依存 (curve25519-dalek 4.1.3、RUSTSEC-2026-0620) が lock から外れる lock の alice-crypto は main 3158366 (0.7.1)
+
 ### Changed
 - 依存: alice-crypto を 0.7 に上げた (`std` の API は同じ、0.7 は module ごとの feature を足した版)
 - 依存: alice-crypto を crates.io の 0.4 でなく ALICE-Crypto の main branch と版 (0.6.0) で引く lock の crates.io の alice-* は 0 (alice-det-math は引かない)
