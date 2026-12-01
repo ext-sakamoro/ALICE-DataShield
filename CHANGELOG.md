@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - 依存: alice-crypto を `std` でなく `std-base` で引く 使うのは `dp` だけで、`std` が引いていた x25519 / HPKE / argon2 の依存 (curve25519-dalek 4.1.3、RUSTSEC-2026-0620) が lock から外れる lock の alice-crypto は main 3158366 (0.7.1)
 
 ### Changed
+- CI: 公開文の検査 (`scripts/public_text.sh` / `.github/workflows/public-text.yml` / `scripts/test_public_text.py`) を ALICE-Audit の版にそろえ、検査器の pin を ALICE-Law a5824065 に上げた 枝の最初の push はその push が新しく公開する commit だけを読む
 - 依存: alice-crypto を 0.7 に上げた (`std` の API は同じ、0.7 は module ごとの feature を足した版)
 - 依存: alice-crypto を crates.io の 0.4 でなく ALICE-Crypto の main branch と版 (0.6.0) で引く lock の crates.io の alice-* は 0 (alice-det-math は引かない)
 - `alice-crypto` を 0.3 から 0.4 に上げた 0.4 で足された `dp_int` (整数の値の離散 Laplace) / `randomized_response` / `bernoulli_ratio` を `differential_privacy` から再 export し、`DpError::InvalidProbability` も届く 0.3 の `SecureRng` は keystream の 2^32 − 1 block 目 (約 256 GiB) で panic したが、0.4 で直っている 試験 `tests/dp_bridge.rs` に 3 つが本 crate の path から呼べて noise が乗ることを足した
