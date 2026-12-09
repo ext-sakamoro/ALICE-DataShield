@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Security
+- serde_json を 1.0.157 へ (RUSTSEC-2026-0649 / 0650 / 0659、Cargo.lock 2 個、他の依存は動かしていない)
 - serde / serde_core / serde_derive を 1.0.229 から 1.0.230 へ (1.0.229 が取り下げられた、Cargo.lock 2 個、他の依存は動かしていない)
 - 依存: alice-crypto を `std` でなく `std-base` で引く 使うのは `dp` だけで、`std` が引いていた x25519 / HPKE / argon2 の依存 (curve25519-dalek 4.1.3、RUSTSEC-2026-0620) が lock から外れる lock の alice-crypto は main 3158366 (0.7.1)
 
